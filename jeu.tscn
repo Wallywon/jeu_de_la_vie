@@ -4,3 +4,26 @@
 
 [node name="Jeu" type="Node2D"]
 script = ExtResource("1_bc8hh")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 476.0
+offset_top = 7.0
+offset_right = 602.0
+offset_bottom = 90.0
+
+[node name="ButtonMax3" type="Button" parent="Panel"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "3 voisins max"
+
+[node name="ButtonMax4" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 38.0
+offset_right = 112.0
+offset_bottom = 63.0
+text = "4 voisins max"
+
+[connection signal="pressed" from="Panel/ButtonMax3" to="." method="_on_button_max_3_pressed"]
+[connection signal="pressed" from="Panel/ButtonMax4" to="." method="_on_button_max_4_pressed"]
