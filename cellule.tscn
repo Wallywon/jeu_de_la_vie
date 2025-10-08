@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b174hr81gb3vu"]
+
+[ext_resource type="Texture2D" uid="uid://ds85gg34mio3x" path="res://icon.svg" id="1_tb14p"]
+
+[node name="Cellule" type="Sprite2D"]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_tb14p")
