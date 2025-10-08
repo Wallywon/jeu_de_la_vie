@@ -18,7 +18,10 @@ func _ready():
 			var alive = rng.randi_range(0, 1) == 1
 			cell.set_alive(alive)
 
-	
+func _on_button_max_2_pressed() -> void:
+	max_neighbours = 2
+	print("Max voisins modifié à 2")
+
 func _on_button_max_3_pressed() -> void:
 	max_neighbours = 3
 	print("Max voisins modifié à 3")
@@ -27,3 +30,8 @@ func _on_button_max_3_pressed() -> void:
 func _on_button_max_4_pressed() -> void:
 	max_neighbours = 4
 	print("Max voisins modifié à 4")
+
+
+func _on_button_max_5_pressed() -> void:
+	max_neighbours = 5
+	print("Max voisins modifié à 5")
