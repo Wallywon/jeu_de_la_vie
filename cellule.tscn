@@ -4,15 +4,15 @@
 [ext_resource type="Script" uid="uid://drcv6qn3bswbd" path="res://cellule.gd" id="2_70foq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_70foq"]
-size = Vector2(140, 140)
+size = Vector2(160.00005, 160.00008)
 
 [node name="cellule" type="Area2D"]
 scale = Vector2(0.1, 0.1)
 script = ExtResource("2_70foq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-7.152556e-06, -7.152556e-06)
-scale = Vector2(0.9999998, 0.9999998)
+position = Vector2(1.1622904e-05, 1.0728834e-05)
+scale = Vector2(0.9999994, 0.9999994)
 shape = SubResource("RectangleShape2D_70foq")
 metadata/_edit_lock_ = true
 
