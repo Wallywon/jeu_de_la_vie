@@ -1,64 +1,63 @@
 extends Node2D
-var cell_scene = preload("res://cellule.tscn")
-var row_count : int = 45
-var column_count : int = 80
-var cell_width: int = 15
 
-var cell_matrix: Array = []
-var previous_cell_states: Array = []
+var cell_scene = preload("res://cellule.tscn")
+var row_count : int =40
+var column_count : int = 40
+var cell_width: int = 10
+var max_neighbours : int = 3
+var min_neighbours : int = 2
+var time_timer : float =0.1
 
 func _ready():
 	var rng = RandomNumberGenerator.new()
+
 	for column in range(column_count):
-		cell_matrix.push_back([])
-		previous_cell_states.push_back([])
 		for row in range(row_count):
-			var cell = cell_scene.instantiate()
-			self.add_child(cell)
-			cell.position = Vector2(column * cell_width, row * cell_width)
 			
-			# random init
-			if rng.randi_range(0,1) or is_edge(column, row):
-				cell.visible = false
-				previous_cell_states[column].push_back(false)
-			else:
-				cell.visible = true
-				previous_cell_states[column].push_back(true)
+			var cell = cell_scene.instantiate()
+			add_child(cell)
+			cell.position = Vector2(column * cell_width, row * cell_width)
+			var alive = rng.randi_range(0, 1) == 1
+			cell.set_alive(alive)
 
-			cell_matrix[column].push_back(cell)
+func _on_button_max_2_pressed() -> void:
+	max_neighbours = 2
 
-func is_edge(column, row):
-	return row == 0 or column == 0 or row == row_count-1 or column == column_count -1
+func _on_button_max_3_pressed() -> void:
+	max_neighbours = 3
 
-func get_count_of_alive_neighbours(column, row):
-	var count = 0
-	for x in range(-1, 2):
-		for y in range(-1, 2):
-			if not (x == 0 and y == 0):
-				var nx = column + x
-				var ny = row + y
-				if nx >= 0 and nx < column_count and ny >= 0 and ny < row_count:
-					if previous_cell_states[nx][ny]:
-						count += 1
-	return count
+func _on_button_max_4_pressed() -> void:
+	max_neighbours = 4
 
-func get_next_state(column, row):
-	var current = previous_cell_states[column][row]
-	var neighbours_alive = get_count_of_alive_neighbours(column, row)
+func _on_button_max_5_pressed() -> void:
+	max_neighbours = 5
+	
+	
+func _on_button_min_2_pressed() -> void:
+	min_neighbours=2
 
-	if current:
-		return neighbours_alive == 2 or neighbours_alive == 3
-	else:
-		return neighbours_alive == 3
+func _on_button_min_3_pressed() -> void:
+	min_neighbours=3
 
-func _process(_delta):
-	# save current state
-	for column in range(column_count):
-		for row in range(row_count):
-			previous_cell_states[column][row] = cell_matrix[column][row].visible
+func _on_button_min_4_pressed() -> void:
+	min_neighbours=4
+	
+func _on_button_min_5_pressed() -> void:
+	min_neighbours=5
 
-	# update state
-	for column in range(column_count):
-		for row in range(row_count):
-			if !is_edge(column, row):
-				cell_matrix[column][row].visible = get_next_state(column, row)
+func _on_h_slider_value_changed(value: float) -> void:
+	set_time_timer(value)
+
+func set_time_timer(new_value):
+	time_timer = new_value
+	for cell in get_children():
+		if cell is Area2D and cell.has_node("Timer"):
+			cell.timer.wait_time = time_timer
+
+
+func _on_bouton_relancer_pressed() -> void:
+	var rng = RandomNumberGenerator.new()
+	for cell in get_children():
+		if cell is Area2D:
+			var alive = rng.randi_range(0, 1) == 1
+			cell.set_alive(alive)
