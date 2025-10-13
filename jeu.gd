@@ -53,3 +53,11 @@ func set_time_timer(new_value):
 	for cell in get_children():
 		if cell is Area2D and cell.has_node("Timer"):
 			cell.timer.wait_time = time_timer
+
+
+func _on_bouton_relancer_pressed() -> void:
+	var rng = RandomNumberGenerator.new()
+	for cell in get_children():
+		if cell is Area2D:
+			var alive = rng.randi_range(0, 1) == 1
+			cell.set_alive(alive)
