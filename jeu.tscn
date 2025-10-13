@@ -53,8 +53,16 @@ max_value = 2.0
 step = 0.1
 value = 0.1
 
+[node name="Bouton_relancer" type="Button" parent="."]
+offset_left = 496.0
+offset_top = 240.0
+offset_right = 634.0
+offset_bottom = 319.0
+text = "Refresh"
+
 [connection signal="pressed" from="Panel/ButtonMax2" to="." method="_on_button_max_2_pressed"]
 [connection signal="pressed" from="Panel/ButtonMax3" to="." method="_on_button_max_3_pressed"]
 [connection signal="pressed" from="Panel/ButtonMax4" to="." method="_on_button_max_4_pressed"]
 [connection signal="pressed" from="Panel/ButtonMax5" to="." method="_on_button_max_5_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="Bouton_relancer" to="." method="_on_bouton_relancer_pressed"]
