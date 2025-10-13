@@ -61,3 +61,4 @@ func _on_bouton_relancer_pressed() -> void:
 		if cell is Area2D:
 			var alive = rng.randi_range(0, 1) == 1
 			cell.set_alive(alive)
+			cell.next_state=false
